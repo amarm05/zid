@@ -7,9 +7,29 @@ function Spots() {
   useEffect(() => {
     fetch('/api/spots').then(r => r.json()).then(setSpots)
   }, [])
+  const [picked, setPicked] = useState(null)
+
+  async function addSpot(e) {
+    e.preventDefault()
+    const form = e.target
+    const res = await fetch('/api/spots', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: form.title.value, latitude: picked.lat, longitude: picked.lng })
+    })
+    if (!res.ok) return alert('Could not add the spot')
+    const spot = await res.json()
+    setSpots([spot, ...spots])
+    setPicked(null)
+    form.reset()
+  }
   return (
   <>
-    <Map spots={spots} />
+    <Map spots={spots} picked={picked} onPick={setPicked} />
+    <form onSubmit={addSpot} className="my-4 flex gap-2">
+      <input name="title" required placeholder="Spot name" className="border p-2" />
+      <button disabled={!picked} className="bg-pink-500 px-4 text-white disabled:opacity-40">Add spot</button>
+    </form>
     <ul>{spots.map(s => <li key={s.id}>{s.title}</li>)}</ul>
   </>
 )

@@ -1,7 +1,12 @@
-import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet'
+import { MapContainer, TileLayer, CircleMarker, Popup, useMapEvents } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 
-export default function Map({ spots }) {
+function ClickHandler({ onPick }) {
+  useMapEvents({ click: e => onPick(e.latlng) })
+  return null
+}
+
+export default function Map({ spots, picked, onPick }) {
   return (
     <MapContainer center={[44.0, 17.8]} zoom={8} className="h-[500px] w-full">
       <TileLayer
@@ -13,6 +18,8 @@ export default function Map({ spots }) {
           <Popup>{s.title}</Popup>
         </CircleMarker>
       ))}
+      <ClickHandler onPick={onPick} />
+        {picked && <CircleMarker center={picked} radius={10} pathOptions={{ color: 'deeppink' }} />}
     </MapContainer>
   )
 }
