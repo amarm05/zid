@@ -9,12 +9,14 @@ router.get('/', async (req, res) => {
 })
 
 router.post('/', async (req, res) => {
-  const { title, latitude, longitude } = req.body
+  const { title, latitude, longitude, image_url } = req.body
   if (!title?.trim() || !Number.isFinite(latitude) || !Number.isFinite(longitude))
     return res.status(400).json({ error: 'Invalid input' })
+  if (image_url && !String(image_url).startsWith('data:image/jpeg;base64,'))
+    return res.status(400).json({ error: 'Invalid image' })
   const { rows } = await db.query(
-    'INSERT INTO spots (title, latitude, longitude) VALUES ($1, $2, $3) RETURNING *',
-    [title.trim(), latitude, longitude])
+    'INSERT INTO spots (title, latitude, longitude, image_url) VALUES ($1, $2, $3, $4) RETURNING *',
+    [title.trim(), latitude, longitude, image_url])
   res.status(201).json(rows[0])
 })
 
