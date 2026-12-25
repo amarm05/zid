@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import Map from './Map.jsx'
+import Home from './Home.jsx'
 
 async function shrink(file) {
   const img = await createImageBitmap(file)
@@ -58,7 +59,7 @@ export default function App() {
       </nav>
       <main className="p-4">
         <Routes>
-          <Route path="/" element={<h1 className="text-6xl">Zid</h1>} />
+          <Route path="/" element={<Home />} />
           <Route path="/spots" element={<Spots />} />
         </Routes>
       </main>
