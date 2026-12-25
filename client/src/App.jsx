@@ -46,7 +46,16 @@ function Spots() {
         <input name="photo" type="file" accept="image/*" />
         <button disabled={!picked} className="bg-pink-500 px-4 py-2 text-white disabled:opacity-40">Add spot</button>
       </form>
-      <ul>{spots.map(s => <li key={s.id}>{s.title}</li>)}</ul>
+      <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {spots.map(s => (
+        <li key={s.id} className="bg-zinc-900 p-3 text-white shadow-lg odd:rotate-1 even:-rotate-1">
+          {s.image_url
+            ? <img src={s.image_url} alt={s.title} className="h-48 w-full object-cover" />
+            : <div className="flex h-48 items-center justify-center bg-zinc-800 text-zinc-400">No photo yet</div>}
+          <h2 className="mt-2 text-lg font-bold">{s.title}</h2>
+        </li>
+      ))}
+      </ul>
     </>
   )
 }
