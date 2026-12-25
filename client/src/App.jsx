@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import Map from './Map.jsx'
 
 function Spots() {
   const [spots, setSpots] = useState([])
   useEffect(() => {
     fetch('/api/spots').then(r => r.json()).then(setSpots)
   }, [])
-  return <ul>{spots.map(s => <li key={s.id}>{s.title}</li>)}</ul>
+  return (
+  <>
+    <Map spots={spots} />
+    <ul>{spots.map(s => <li key={s.id}>{s.title}</li>)}</ul>
+  </>
+)
 }
 
 export default function App() {
