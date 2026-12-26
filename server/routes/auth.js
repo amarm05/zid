@@ -35,4 +35,12 @@ router.get('/me', requireAuth, async (req, res) => {
   res.json(rows[0])
 })
 
+router.put('/avatar', requireAuth, async (req, res) => {
+  const { avatar } = req.body
+  if (typeof avatar !== 'string' || !avatar.startsWith('data:image/png;base64,') || avatar.length > 500000)
+    return res.status(400).json({ error: 'Invalid image' })
+  await db.query('UPDATE users SET avatar = $1 WHERE id = $2', [avatar, req.userId])
+  res.json({ ok: true })
+})
+
 export default router

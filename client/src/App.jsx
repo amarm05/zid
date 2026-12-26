@@ -8,6 +8,7 @@ import Gallery from './Gallery.jsx'
 import Rules from './Rules.jsx'
 import { AuthProvider, useAuth, authHeader } from './auth.jsx'
 import AuthPage from './AuthPage.jsx'
+import TagPage from './TagPage.jsx'
 
 async function shrink(file) {
   const img = await createImageBitmap(file)
@@ -152,6 +153,7 @@ export default function App() {
               <Route path="/login" element={<AuthPage key="login" mode="login" />} />
               <Route path="/register" element={<AuthPage key="register" mode="register" />} />
               <Route path="/gallery" element={<Gallery />} />
+              <Route path="/tag" element={<TagPage />} />
             </Routes>
           </main>
           <Rules />
