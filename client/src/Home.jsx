@@ -1,9 +1,33 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from './language.jsx'
 
+const scatter = [
+  '-rotate-6 sm:translate-y-4',
+  'rotate-3 sm:-translate-y-3',
+  '-rotate-2 sm:translate-y-8',
+]
+
+function Card({ to, image, label, color = 'text-zinc-950' }) {
+  return (
+    <Link to={to} className="@container relative block transition hover:scale-105">
+      <img src={image} alt="" className="w-full" />
+      <span className={`absolute inset-0 flex items-center justify-center px-4 font-spray text-[8cqw] ${color}`}>
+        {label} →
+      </span>
+    </Link>
+  )
+}
+
 export default function Home() {
   const { t } = useLanguage()
-  const button = 'px-8 py-5 font-spray text-3xl text-black transition hover:scale-110'
+  const [latest, setLatest] = useState([])
+
+  useEffect(() => {
+    fetch('/api/spots')
+      .then(r => r.json())
+      .then(spots => setLatest(spots.filter(s => s.image_url).slice(0, 3)))
+  }, [])
 
   return (
     <div className="px-6 py-10 text-center">
@@ -13,16 +37,27 @@ export default function Home() {
         {t.tagline}
       </p>
 
-      <Link to="/spots" className="@container relative mx-auto mt-10 block max-w-4xl transition hover:scale-105">
-        <img src="/mapBackground.png" alt="" className="w-full" />
-        <span className="absolute inset-0 flex items-center justify-center font-spray text-[7cqw] text-zinc-950">
-          {t.explore} →
-        </span>
-      </Link>
+      {latest.length > 0 && (
+        <section className="mt-12">
+          <h2 className="font-spray text-4xl text-lime-300 drop-shadow-[0_3px_4px_black]">{t.latest}</h2>
+          <div className="mt-8 flex flex-wrap items-start justify-center gap-8 pb-8">
+            {latest.map((s, i) => (
+              <Link key={s.id} to={`/gallery?art=${s.id}`}
+                className={`relative w-64 bg-stone-100 p-3 pb-4 text-zinc-900 shadow-2xl transition hover:z-10 hover:rotate-0 hover:scale-110 ${scatter[i]}`}>
+                <span className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-3 bg-yellow-200/70" />
+                <img src={s.image_url} alt={s.title} className="aspect-square w-full object-cover" />
+                <p className="mt-3 truncate font-spray text-xl">{s.title}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
-      <div className="mt-10 flex flex-wrap justify-center gap-6">
-        <Link to="/walls" className={`${button} rotate-2 bg-pink-500`}>{t.walls}</Link>
-        <Link to="/events" className={`${button} -rotate-1 bg-yellow-400`}>{t.events}</Link>
+      <div className="mx-auto mt-10 grid max-w-9xl items-center gap-8 md:grid-cols-2">
+        <Card to="/spots" image="/mapBackground.png" label={t.explore} />
+        <Card to="/gallery" image="/galleryBackground.png" label={t.gallery} />
+        <Card to="/walls" image="/wallsBackground.png" label={t.walls} />
+        <Card to="/events" image="/eventsBackground.png" label={t.events} />
       </div>
     </div>
   )

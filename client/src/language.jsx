@@ -2,7 +2,10 @@ import { createContext, useContext, useState } from 'react'
 
 const text = {
   en: {
-    spots: 'Spots',
+    spots: 'Map',
+    gallery: 'Gallery',
+    viewLocation: 'View location',
+    showMore: 'Show more',
     tagline: 'The street art community of Bosnia and Herzegovina.',
     explore: 'Explore the map',
     spotName: 'Spot name',
@@ -14,9 +17,21 @@ const text = {
     soon: 'Coming soon',
     login: 'Log in',
     register: 'Register',
+    latest: 'Latest artworks',
+    rulesTitle: 'Rules of ZID',
+    rules: [
+        'Paint only where you have permission.',
+        'Never paint over monuments, memorials, religious buildings or homes without consent.',
+        'Respect other artists. Don’t cover their work without agreement.',
+        'No hate, insults or threats on the wall.',
+        'Take your cans and rubbish with you.',
+    ],
   },
   bs: {
-    spots: 'Lokacije',
+    spots: 'Mapa',
+    gallery: 'Galerija',
+    viewLocation: 'Prikaži lokaciju',
+    showMore: 'Više',
     tagline: 'Zajednica street artist-a Bosne i Hercegovine.',
     explore: 'Istraži mapu',
     spotName: 'Naziv lokacije',
@@ -28,6 +43,15 @@ const text = {
     soon: 'Uskoro',
     login: 'Prijava',
     register: 'Registracija',
+    latest: 'Najnoviji radovi',
+    rulesTitle: 'Pravila ZID-a',
+    rules: [
+        'Crtaj samo tamo gdje imaš dozvolu.',
+        'Nikad ne crtaj po spomenicima, spomen-obilježjima, vjerskim objektima ili kućama bez pristanka.',
+        'Poštuj druge umjetnike. Ne prekrivaj njihove radove bez dogovora.',
+        'Bez mržnje, uvreda i prijetnji na zidu.',
+        'Ponesi svoje sprejeve i smeće sa sobom.',
+    ],
   },
 }
 
