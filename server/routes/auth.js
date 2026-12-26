@@ -1,3 +1,4 @@
+import { requireAuth } from '../requireAuth.js'
 import { Router } from 'express'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
@@ -26,6 +27,12 @@ router.post('/login', async (req, res) => {
   if (!rows[0] || !(await bcrypt.compare(String(password), rows[0].password_hash)))
     return res.status(401).json({ error: 'Wrong username or password' })
   res.json({ token: sign(rows[0].id) })
+})
+
+router.get('/me', requireAuth, async (req, res) => {
+  const { rows } = await db.query('SELECT id, username, avatar FROM users WHERE id = $1', [req.userId])
+  if (!rows[0]) return res.status(401).json({ error: 'User not found' })
+  res.json(rows[0])
 })
 
 export default router

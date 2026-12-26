@@ -32,6 +32,13 @@ const text = {
         'No hate, insults or threats on the wall.',
         'Take your cans and rubbish with you.',
     ],
+    username: 'Username',
+    password: 'Password (at least 6 characters)',
+    logout: 'Log out',
+    errorTaken: 'That username is taken',
+    errorWrong: 'Wrong username or password',
+    errorInvalid: 'Something went wrong. Check what you typed.',
+    loginToAdd: 'Log in to add a spot',
   },
   bs: {
     spots: 'Mapa',
@@ -64,6 +71,13 @@ const text = {
         'Bez mržnje, uvreda i prijetnji na zidu.',
         'Ponesi svoje sprejeve i smeće sa sobom.',
     ],
+    username: 'Korisničko ime',
+    password: 'Lozinka (najmanje 6 znakova)',
+    logout: 'Odjava',
+    errorTaken: 'To korisničko ime je zauzeto',
+    errorWrong: 'Pogrešno korisničko ime ili lozinka',
+    errorInvalid: 'Nešto nije u redu. Provjeri šta si upisao.',
+    loginToAdd: 'Prijavi se da dodaš lokaciju',
   },
 }
 
