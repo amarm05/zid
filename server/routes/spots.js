@@ -1,3 +1,4 @@
+import { requireAuth } from '../requireAuth.js'
 import { Router } from 'express'
 import { db } from '../db.js'
 
@@ -8,7 +9,7 @@ router.get('/', async (req, res) => {
   res.json(rows)
 })
 
-router.post('/', async (req, res) => {
+router.post('/', requireAuth, async (req, res) => {
   const { title, latitude, longitude, image_url } = req.body
   if (!title?.trim() || !Number.isFinite(latitude) || !Number.isFinite(longitude))
     return res.status(400).json({ error: 'Invalid input' })
