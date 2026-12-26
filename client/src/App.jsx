@@ -21,6 +21,7 @@ function Spots() {
   const { t } = useLanguage()
   const [spots, setSpots] = useState([])
   const [picked, setPicked] = useState(null)
+  const [fileName, setFileName] = useState('')
 
   useEffect(() => {
     fetch('/api/spots').then(r => r.json()).then(setSpots)
@@ -40,19 +41,49 @@ function Spots() {
     const spot = await res.json()
     setSpots([spot, ...spots])
     setPicked(null)
+    setFileName('')
     form.reset()
   }
 
   return (
-    <>
-      <h1 className="mb-4 font-spray text-5xl text-lime-300">{t.spots}</h1>
-      <Map spots={spots} picked={picked} onPick={setPicked} />
-      <form onSubmit={addSpot} className="my-4 flex flex-wrap gap-2">
-        <input name="title" required placeholder={t.spotName} className="border p-2" />
-        <input name="photo" type="file" accept="image/*" />
-        <button disabled={!picked} className="bg-pink-500 px-4 py-2 text-white disabled:opacity-40">{t.addSpot}</button>
-      </form>
-    </>
+    <div className="mx-auto max-w-7xl">
+      <h1 className="mb-6 font-spray text-5xl text-lime-300">{t.spots}</h1>
+
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
+        <div className="isolate min-w-0 flex-1 border-8 border-stone-100 shadow-2xl">
+          <Map spots={spots} picked={picked} onPick={setPicked} />
+        </div>
+
+        <aside className="relative w-full bg-stone-100 p-6 text-zinc-900 shadow-2xl lg:w-80">
+          <span className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-3 bg-yellow-200/80" />
+          <h2 className="font-spray text-3xl">{t.addTitle}</h2>
+          <p className={`mt-3 border-2 border-dashed p-3 font-bold ${picked ? 'border-green-600 text-green-700' : 'border-zinc-400 text-zinc-600'}`}>
+            {picked ? `✓ ${t.chosen}` : t.addHint}
+          </p>
+
+          <form onSubmit={addSpot} className="mt-5 flex flex-col gap-4">
+            <label className="font-bold">
+              {t.spotName}
+              <input name="title" required className="mt-1 w-full border-2 border-zinc-900 bg-white p-2 font-normal" />
+            </label>
+
+            <div>
+              <p className="font-bold">{t.spotImage}</p>
+              <label className="mt-1 inline-block cursor-pointer bg-zinc-900 px-4 py-2 font-bold text-white hover:bg-zinc-700 focus-within:ring-4 focus-within:ring-lime-400">
+                {t.chooseFile}
+                <input name="photo" type="file" accept="image/*" className="sr-only"
+                  onChange={e => setFileName(e.target.files[0]?.name || '')} />
+              </label>
+              <p className="mt-2 text-sm break-all">{fileName || t.noFile}</p>
+            </div>
+
+            <button disabled={!picked} className="cursor-pointer bg-pink-500 px-4 py-3 font-spray text-2xl text-black hover:bg-pink-400 disabled:cursor-not-allowed disabled:opacity-40">
+              {t.addSpot}
+            </button>
+          </form>
+        </aside>
+      </div>
+    </div>
   )
 }
 
