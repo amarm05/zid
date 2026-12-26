@@ -39,6 +39,9 @@ const text = {
     errorWrong: 'Wrong username or password',
     errorInvalid: 'Something went wrong. Check what you typed.',
     loginToAdd: 'Log in to add a spot',
+    tagTitle: 'Spray your tag',
+    clear: 'Clear',
+    saveTag: 'Save tag',
   },
   bs: {
     spots: 'Mapa',
@@ -78,6 +81,9 @@ const text = {
     errorWrong: 'Pogrešno korisničko ime ili lozinka',
     errorInvalid: 'Nešto nije u redu. Provjeri šta si upisao.',
     loginToAdd: 'Prijavi se da dodaš lokaciju',
+    tagTitle: 'Nacrtaj svoj tag',
+    clear: 'Obriši',
+    saveTag: 'Sačuvaj tag',
   },
 }
 
