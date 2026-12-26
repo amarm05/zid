@@ -1,1 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-spray: "Rubik Spray Paint", cursive;
+}
+
+body {
+  @apply min-h-screen text-white;
+  background-color: #09090b;
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9)),
+    url('/background.jpg');
+  background-size: auto, 100% auto;
+  background-repeat: repeat, repeat-y;
+}

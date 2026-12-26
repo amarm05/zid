@@ -2,14 +2,28 @@ import { Link } from 'react-router-dom'
 import { useLanguage } from './language.jsx'
 
 export default function Home() {
-    const { t } = useLanguage()
-    return (
-    <div className="rounded-lg bg-zinc-900 px-6 py-16 text-center text-white">
-      <h1 className="-rotate-3 text-8xl font-black text-pink-500 drop-shadow-[5px_5px_0_#facc15]">ZID</h1>
-      <p className="mx-auto mt-6 max-w-md text-xl">{t.tagline}</p>
-      <Link to="/spots" className="mt-8 inline-block rotate-2 bg-lime-300 px-6 py-3 font-bold text-black">
-        {t.explore}
+  const { t } = useLanguage()
+  const button = 'px-8 py-5 font-spray text-3xl text-black transition hover:scale-110'
+
+  return (
+    <div className="px-6 py-10 text-center">
+      <img src="/logo.png" alt="Zid" className="mx-auto w-full max-w-2xl" />
+
+      <p className="mx-auto mt-6 max-w-3xl font-spray text-3xl drop-shadow-[0_3px_4px_black]">
+        {t.tagline}
+      </p>
+
+      <Link to="/spots" className="@container relative mx-auto mt-10 block max-w-4xl transition hover:scale-105">
+        <img src="/mapBackground.png" alt="" className="w-full" />
+        <span className="absolute inset-0 flex items-center justify-center font-spray text-[7cqw] text-zinc-950">
+          {t.explore} →
+        </span>
       </Link>
+
+      <div className="mt-10 flex flex-wrap justify-center gap-6">
+        <Link to="/walls" className={`${button} rotate-2 bg-pink-500`}>{t.walls}</Link>
+        <Link to="/events" className={`${button} -rotate-1 bg-yellow-400`}>{t.events}</Link>
+      </div>
     </div>
   )
 }
