@@ -24,8 +24,8 @@ export default function Gallery() {
           <li key={s.id} id={`art-${s.id}`}
             className={`bg-zinc-900 p-3 shadow-lg ${s.id === selected ? 'ring-4 ring-lime-300' : ''}`}>
             {s.image_url
-              ? <img src={s.image_url} alt={s.title} className="h-48 w-full object-cover" />
-              : <div className="flex h-48 items-center justify-center bg-zinc-800 text-zinc-400">{t.noPhoto}</div>}
+              ? <img src={s.image_url} alt={s.title} className="aspect-[4/5] w-full bg-black object-contain" />
+              : <div className="flex aspect-[4/5] items-center justify-center bg-zinc-800 text-zinc-400">{t.noPhoto}</div>}
             <h2 className="mt-2 text-lg font-bold">{s.title}</h2>
             <Link to={`/spots?spot=${s.id}`} className="mt-2 inline-block text-lime-300 underline">
               {t.viewLocation} →
