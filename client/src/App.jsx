@@ -6,6 +6,7 @@ import { LanguageProvider, useLanguage } from './language.jsx'
 import ComingSoon from './ComingSoon.jsx'
 import Gallery from './Gallery.jsx'
 import Rules from './Rules.jsx'
+import Events from './Events.jsx'
 import { AuthProvider, useAuth, authHeader } from './auth.jsx'
 import AuthPage from './AuthPage.jsx'
 import TagPage from './TagPage.jsx'
@@ -149,7 +150,7 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/spots" element={<Spots />} />
               <Route path="/walls" element={<ComingSoon page="walls" />} />
-              <Route path="/events" element={<ComingSoon page="events" />} />
+              <Route path="/events" element={<Events />} />
               <Route path="/login" element={<AuthPage key="login" mode="login" />} />
               <Route path="/register" element={<AuthPage key="register" mode="register" />} />
               <Route path="/gallery" element={<Gallery />} />
