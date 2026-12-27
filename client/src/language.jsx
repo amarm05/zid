@@ -26,6 +26,9 @@ const text = {
     noFile: 'No file selected',
     rulesTitle: 'Rules of ZID',
     noEvents: 'No upcoming events',
+    eventName: 'Event name',
+    city: 'City',
+    addEvent: 'Add event',
     rules: [
         'Paint only where you have permission.',
         'Never paint over monuments, memorials, religious buildings or homes without consent.',
@@ -69,6 +72,9 @@ const text = {
     noFile: 'Nije odabrana datoteka',
     rulesTitle: 'Pravila ZID-a',
     noEvents: 'Nema nadolazećih događaja',
+    eventName: 'Naziv događaja',
+    city: 'Grad',
+    addEvent: 'Dodaj događaj',
     rules: [
         'Crtaj samo tamo gdje imaš dozvolu.',
         'Nikad ne crtaj po spomenicima, spomen-obilježjima, vjerskim objektima ili kućama bez pristanka.',
