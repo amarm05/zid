@@ -27,6 +27,12 @@ export default function Gallery() {
               ? <img src={s.image_url} alt={s.title} className="aspect-[4/5] w-full bg-black object-contain" />
               : <div className="flex aspect-[4/5] items-center justify-center bg-zinc-800 text-zinc-400">{t.noPhoto}</div>}
             <h2 className="mt-2 text-lg font-bold">{s.title}</h2>
+            {s.username && (
+              <p className="mt-1 flex items-center gap-2 text-sm">
+                {s.avatar && <img src={s.avatar} alt="" className="h-8 w-8 rounded-full" />}
+                {s.username}
+              </p>
+            )}
             <Link to={`/spots?spot=${s.id}`} className="mt-2 inline-block text-lime-300 underline">
               {t.viewLocation} →
             </Link>
