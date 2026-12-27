@@ -10,16 +10,10 @@ import Events from './Events.jsx'
 import { AuthProvider, useAuth, authHeader } from './auth.jsx'
 import AuthPage from './AuthPage.jsx'
 import TagPage from './TagPage.jsx'
+import { shrink } from './shrink.js'
+import Walls from './Walls.jsx'
 
-async function shrink(file) {
-  const img = await createImageBitmap(file)
-  const scale = Math.min(1, 800 / Math.max(img.width, img.height))
-  const canvas = document.createElement('canvas')
-  canvas.width = img.width * scale
-  canvas.height = img.height * scale
-  canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
-  return canvas.toDataURL('image/jpeg', 0.7)
-}
+
 
 function Spots() {
   const { t } = useLanguage()
@@ -149,7 +143,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/spots" element={<Spots />} />
-              <Route path="/walls" element={<ComingSoon page="walls" />} />
+              <Route path="/walls" element={<Walls />} />
               <Route path="/events" element={<Events />} />
               <Route path="/login" element={<AuthPage key="login" mode="login" />} />
               <Route path="/register" element={<AuthPage key="register" mode="register" />} />
